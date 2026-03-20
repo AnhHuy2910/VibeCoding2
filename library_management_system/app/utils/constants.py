@@ -1,0 +1,41 @@
+"""Application constants"""
+
+# User Roles
+ROLE_ADMIN = 'Admin'
+ROLE_LIBRARIAN = 'Librarian'
+
+# Book Status
+STATUS_AVAILABLE = 'Available'
+STATUS_BORROWED = 'Borrowed'
+STATUS_DAMAGED = 'Damaged'
+STATUS_LOST = 'Lost'
+STATUS_IN_MAINTENANCE = 'InMaintenance'
+
+BOOK_STATUS_CHOICES = [
+    STATUS_AVAILABLE,
+    STATUS_BORROWED,
+    STATUS_DAMAGED,
+    STATUS_LOST,
+    STATUS_IN_MAINTENANCE
+]
+
+# Borrow Status
+BORROW_STATUS_ACTIVE = 'Borrowing'
+BORROW_STATUS_RETURNED = 'Returned'
+
+BORROW_STATUS_CHOICES = [
+    BORROW_STATUS_ACTIVE,
+    BORROW_STATUS_RETURNED
+]
+
+# Gender
+GENDER_MALE = 'Nam'
+GENDER_FEMALE = 'Nữ'
+
+GENDER_CHOICES = [GENDER_MALE, GENDER_FEMALE]
+
+# Messages
+MSG_SUCCESS = 'Thành công'
+MSG_ERROR = 'Lỗi'
+MSG_WARNING = 'Cảnh báo'
+MSG_INFO = 'Thông tin'

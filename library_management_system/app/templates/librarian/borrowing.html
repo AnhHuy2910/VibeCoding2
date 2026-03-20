@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Borrowing Records{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Borrowing Records</h2>
+        <a href="{{ url_for('librarian.create_borrow_record') }}" class="btn btn-success">+ Create Borrow</a>
+    </div>
+
+    <!-- Search Filter -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="GET" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Search by Record ID">
+                </div>
+                <div class="col-md-4">
+                    <select name="status" class="form-control">
+                        <option value="">All Status</option>
+                        <option value="Borrowing">Active (Borrowing)</option>
+                        <option value="Returned">Returned</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-secondary w-100">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Borrowing Records Table -->
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Reader</th>
+                        <th>Book(Copy)</th>
+                        <th>Borrow Date</th>
+                        <th>Expected Return</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td><strong>#{{ record.ma_phieu_muon }}</strong></td>
+                        <td>{{ record.ma_doc_gia }}</td>
+                        <td>{{ record.ma_sach }}</td>
+                        <td>{{ record.ngay_muon | datefmt }}</td>
+                        <td>{{ record.ngay_tra_du_kien | datefmt }}</td>
+                        <td>
+                            {% if record.tinh_trang == 'Borrowing' %}
+                            <span class="badge bg-warning">Active</span>
+                            {% else %}
+                            <span class="badge bg-success">Returned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if record.tinh_trang == 'Borrowing' %}
+                            <a href="{{ url_for('librarian.process_return', ma_phieu_muon=record.ma_phieu_muon) }}" 
+                               class="btn btn-sm btn-danger">Return</a>
+                            {% else %}
+                            <button class="btn btn-sm btn-info" disabled>Completed</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No records found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if pages > 1 %}
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('librarian.list_borrow_records', page=current_page-1) }}">Previous</a>
+            </li>
+            {% for p in range(1, pages+1) %}
+            <li class="page-item {% if p == current_page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('librarian.list_borrow_records', page=p) }}">{{ p }}</a>
+            </li>
+            {% endfor %}
+            <li class="page-item {% if current_page == pages %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('librarian.list_borrow_records', page=current_page+1) }}">Next</a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

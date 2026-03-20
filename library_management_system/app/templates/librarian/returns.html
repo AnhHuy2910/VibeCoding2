@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Returns Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Process Book Returns</h2>
+
+    <!-- Unreturned Books Table -->
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Record ID</th>
+                        <th>Reader</th>
+                        <th>Book Title</th>
+                        <th>Borrow Date</th>
+                        <th>Expected Return</th>
+                        <th>Days Overdue</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in unreturned %}
+                    <tr>
+                        <td><strong>#{{ record.ma_phieu_muon }}</strong></td>
+                        <td>{{ record.ho_ten }} ({{ record.ma_doc_gia }})</td>
+                        <td>{{ record.ten_dau_sach }}</td>
+                        <td>{{ record.ngay_muon | datefmt }}</td>
+                        <td>
+                            {% if record.ngay_tra_du_kien %}
+                            {{ record.ngay_tra_du_kien | datefmt }}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if record.ngay_tra_du_kien %}
+                            {% if now and record.ngay_tra_du_kien %}
+                                {% set days_overdue = (now.date() - record.ngay_tra_du_kien).days %}
+                                {% if days_overdue > 0 %}
+                                <span class="badge bg-danger">{{ days_overdue }} days</span>
+                                {% else %}
+                                <span class="badge bg-warning">Due today</span>
+                                {% endif %}
+                            {% else %}
+                            -
+                            {% endif %}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('librarian.process_return', ma_phieu_muon=record.ma_phieu_muon) }}" 
+                               class="btn btn-sm btn-danger">Process Return</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <h5>✓ All books have been returned!</h5>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

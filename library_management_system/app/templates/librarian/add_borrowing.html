@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Create Borrow Record{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">Create Borrow Record</h2>
+
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="ma_doc_gia" class="form-label">Reader</label>
+                            <select class="form-control" id="ma_doc_gia" name="ma_doc_gia" required>
+                                <option value="">-- Select Reader --</option>
+                                {% for reader in readers %}
+                                <option value="{{ reader.ma_doc_gia }}">
+                                    {{ reader.ma_doc_gia }} - {{ reader.ho_ten }} ({{ reader.lop }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ma_sach" class="form-label">Book Copy (Available Only)</label>
+                            <select class="form-control" id="ma_sach" name="ma_sach" required>
+                                <option value="">-- Select Book Copy --</option>
+                                {% for copy in book_copies %}
+                                <option value="{{ copy.ma_sach }}">
+                                    {{ copy.ma_sach }} - {{ copy.ma_dau_sach }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ngay_tra_du_kien" class="form-label">Expected Return Date</label>
+                            <input type="date" class="form-control" id="ngay_tra_du_kien" name="ngay_tra_du_kien">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ghi_chu" class="form-label">Notes</label>
+                            <textarea class="form-control" id="ghi_chu" name="ghi_chu" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">Create Borrow</button>
+                            <a href="{{ url_for('librarian.list_borrow_records') }}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

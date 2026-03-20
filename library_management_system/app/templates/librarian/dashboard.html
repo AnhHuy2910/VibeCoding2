@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Librarian Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Librarian Dashboard</h2>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Total Readers</h5>
+                    <p class="card-text display-4">{{ stats.total_readers }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <h5 class="card-title">Total Books</h5>
+                    <p class="card-text display-4">{{ stats.total_books }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <h5 class="card-title">Available Copies</h5>
+                    <p class="card-text display-4">{{ stats.available_copies }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-danger">
+                <div class="card-body">
+                    <h5 class="card-title">Unreturned Books</h5>
+                    <p class="card-text display-4">{{ stats.unreturned }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h5 class="mb-3">Quick Actions</h5>
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('librarian.add_reader') }}" class="btn btn-primary">+ Add Reader</a>
+                <a href="{{ url_for('librarian.add_book_title') }}" class="btn btn-primary">+ Add Book Title</a>
+                <a href="{{ url_for('librarian.add_book_copy') }}" class="btn btn-primary">+ Add Book Copy</a>
+                <a href="{{ url_for('librarian.create_borrow_record') }}" class="btn btn-success">+ Create Borrow</a>
+                <a href="{{ url_for('librarian.list_returns') }}" class="btn btn-danger">Process Returns</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Stats -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Book Status</h5>
+                </div>
+                <div class="card-body">
+                    <p>Borrowed: <strong>{{ stats.borrowed_copies }}</strong></p>
+                    <p>Available: <strong>{{ stats.available_copies }}</strong></p>
+                    <p>Total Copies: <strong>{{ stats.total_copies }}</strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Borrowing Info</h5>
+                </div>
+                <div class="card-body">
+                    <p>Total Transactions: <strong>{{ stats.total_borrows }}</strong></p>
+                    <p>Unreturned Books: <strong class="text-danger">{{ stats.unreturned }}</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Readers Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Readers</h2>
+        <a href="{{ url_for('librarian.add_reader') }}" class="btn btn-primary">+ Add Reader</a>
+    </div>
+
+    <!-- Search Filter -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="GET" class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" name="search" class="form-control" placeholder="Search by ID or name">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="class" class="form-control" placeholder="Class">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-secondary w-100">Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Readers Table -->
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Reader ID</th>
+                        <th>Full Name</th>
+                        <th>Class</th>
+                        <th>DOB</th>
+                        <th>Gender</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reader in readers %}
+                    <tr>
+                        <td><strong>{{ reader.ma_doc_gia }}</strong></td>
+                        <td>{{ reader.ho_ten }}</td>
+                        <td>{{ reader.lop }}</td>
+                        <td>{{ reader.ngay_sinh | datefmt }}</td>
+                        <td>{{ reader.gioi_tinh or '-' }}</td>
+                        <td>
+                            <a href="{{ url_for('librarian.edit_reader', ma_doc_gia=reader.ma_doc_gia) }}" 
+                               class="btn btn-sm btn-warning">Edit</a>
+                            <a href="{{ url_for('librarian.print_reader_card', ma_doc_gia=reader.ma_doc_gia) }}" 
+                               class="btn btn-sm btn-info" target="_blank">Print Card</a>
+                            <form method="POST" action="{{ url_for('librarian.delete_reader', ma_doc_gia=reader.ma_doc_gia) }}" style="display: inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirmDelete()">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No readers found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    {% if pages > 1 %}
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('librarian.list_readers', page=current_page-1) }}">Previous</a>
+            </li>
+            {% for p in range(1, pages+1) %}
+            <li class="page-item {% if p == current_page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('librarian.list_readers', page=p) }}">{{ p }}</a>
+            </li>
+            {% endfor %}
+            <li class="page-item {% if current_page == pages %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('librarian.list_readers', page=current_page+1) }}">Next</a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

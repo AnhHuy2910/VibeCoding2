@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Reports & Statistics{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Reports & Statistics</h2>
+
+    <div class="row">
+        <!-- Most Borrowed Books Report -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Most Borrowed Books (Top 10)</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Times Borrowed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for book in most_borrowed %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    <strong>{{ book.ten_dau_sach }}</strong><br>
+                                    <small class="text-muted">By: {{ book.tac_gia or '-' }}</small>
+                                </td>
+                                <td><span class="badge bg-primary">{{ book.so_lan_muon }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">No borrowing history</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-primary" onclick="printReport('most-borrowed')">Print</button>
+                    <button class="btn btn-sm btn-secondary" onclick="exportReport('most-borrowed', 'csv')">Export CSV</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unreturned Books Report -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Unreturned Books</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Reader</th>
+                                <th>Book Title</th>
+                                <th>Borrow Date</th>
+                                <th>Expected Return</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in unreturned %}
+                            <tr>
+                                <td>
+                                    <strong>{{ record.ho_ten }}</strong><br>
+                                    <small class="text-muted">{{ record.ma_doc_gia }}</small>
+                                </td>
+                                <td>{{ record.ten_dau_sach }}</td>
+                                <td>{{ record.ngay_muon | datefmt }}</td>
+                                <td>
+                                    {% if record.ngay_tra_du_kien %}
+                                    <span class="text-danger">{{ record.ngay_tra_du_kien | datefmt }}</span>
+                                    {% else %}
+                                    <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">All books returned!</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-sm btn-primary" onclick="printReport('unreturned')">Print</button>
+                    <button class="btn btn-sm btn-secondary" onclick="exportReport('unreturned', 'csv')">Export CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function printReport(reportType) {
+    window.print();
+}
+
+function exportReport(reportType, format) {
+    alert('Export feature coming soon!');
+}
+</script>
+{% endblock %}

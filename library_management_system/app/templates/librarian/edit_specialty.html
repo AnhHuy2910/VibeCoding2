@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Specialty{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">Edit Specialty</h2>
+
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="ma_chuyen_nganh" class="form-label">Specialty ID</label>
+                            <input type="text" class="form-control" id="ma_chuyen_nganh" 
+                                   value="{{ specialty.ma_chuyen_nganh }}" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ten_chuyen_nganh" class="form-label">Specialty Name</label>
+                            <input type="text" class="form-control" id="ten_chuyen_nganh" name="ten_chuyen_nganh" 
+                                   value="{{ specialty.ten_chuyen_nganh }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="mo_ta" class="form-label">Description</label>
+                            <textarea class="form-control" id="mo_ta" name="mo_ta" rows="4">{{ specialty.mo_ta or '' }}</textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Update Specialty</button>
+                            <a href="{{ url_for('librarian.list_specialties') }}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

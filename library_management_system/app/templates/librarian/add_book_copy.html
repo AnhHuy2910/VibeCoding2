@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Add Book Copy{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">Add New Book Copy</h2>
+
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="ma_sach" class="form-label">Copy ID</label>
+                            <input type="text" class="form-control" id="ma_sach" name="ma_sach" 
+                                   placeholder="SC_DS_00001_01" required>
+                            <small class="text-muted">Format: SC_DS_NNNNN_NN</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ma_dau_sach" class="form-label">Book Title</label>
+                            <select class="form-control" id="ma_dau_sach" name="ma_dau_sach" required>
+                                <option value="">-- Select Book Title --</option>
+                                {% for title in book_titles %}
+                                <option value="{{ title.ma_dau_sach }}">
+                                    {{ title.ma_dau_sach }} - {{ title.ten_dau_sach }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ngay_nhap" class="form-label">Date In</label>
+                            <input type="date" class="form-control" id="ngay_nhap" name="ngay_nhap" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tinh_trang" class="form-label">Status</label>
+                            <select class="form-control" id="tinh_trang" name="tinh_trang">
+                                <option value="Available" selected>Available</option>
+                                <option value="Borrowed">Borrowed</option>
+                                <option value="Damaged">Damaged</option>
+                                <option value="Lost">Lost</option>
+                                <option value="InMaintenance">In Maintenance</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ghi_chu" class="form-label">Notes</label>
+                            <textarea class="form-control" id="ghi_chu" name="ghi_chu" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Create Copy</button>
+                            <a href="{{ url_for('librarian.list_book_copies') }}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
